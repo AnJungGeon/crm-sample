@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import BottomNav from "@/components/layout/BottomNav";
+import ConditionalTopBar from "@/components/layout/ConditionalTopBar";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,7 +29,9 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <ConditionalTopBar />
+        <main className="pb-16">{children}</main>
+        <BottomNav />
       </body>
     </html>
   );
