@@ -1,4 +1,4 @@
-import {useMemo, useState} from "react";
+import {useState} from "react";
 import { Input } from '@/components/ui/input';
 import { LoginInputProps } from '@/types';
 import { loginInputConfig } from '@/constants/loginConfig';
@@ -6,7 +6,7 @@ import {Eye, EyeOff} from "lucide-react";
 
 export default function LoginInput({type, value, onChange}: LoginInputProps) {
     const [showPassword, setShowPassword] = useState(false);
-    const {label, placeholder, inputType} = loginInputConfig[type];
+    const {label, placeholder} = loginInputConfig[type];
     const isPassword = type === 'password';
 
     return (
